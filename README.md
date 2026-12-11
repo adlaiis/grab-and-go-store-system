@@ -6,9 +6,6 @@ A web-based point-of-sale and inventory system for a small grocery store. Admins
 
 Built with PHP, MySQL and Bootstrap as the final project for **ICS2609** at the University of Santo Tomas.
 
-<!-- Add screenshots to a screenshots/ folder, then remove this comment -->
-![Admin dashboard](screenshots/dashboard.png)
-![Inventory](screenshots/inventory.png)
 
 ## Features
 
