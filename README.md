@@ -1,5 +1,7 @@
 # Grab&Go – Mini Grocery Management System
 
+**Live demo:** https://grabngo.page.gd (login: `admin` / `demo1234`)
+
 A web-based point-of-sale and inventory system for a small grocery store. Admins, employees and cashiers each log in to their own dashboard with only the tools their role needs. Every action is recorded in an activity log.
 
 Built with PHP, MySQL and Bootstrap as the final project for **ICS2609** at the University of Santo Tomas.
