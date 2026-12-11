@@ -1,0 +1,392 @@
+/* dashboard */
+
+/* statistics */
+.stat-card {
+    background: linear-gradient(135deg, rgba(182, 197, 140, 0.1), rgba(110, 120, 72, 0.1));
+    border-left: 4px solid #b6c58c;
+    padding: 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(182, 197, 140, 0.15);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #b6c58c;
+    font-family: 'League Spartan', sans-serif;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #b8d4a8;
+    margin-top: 0.5rem;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    color: #b6c58c;
+    opacity: 0.8;
+}
+
+/* cards */
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* charts */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin-bottom: 1rem;
+}
+
+/* table */
+.table-custom {
+    background-color: #192b2f !important;
+    margin-bottom: 0;
+}
+
+.table-custom thead {
+    background: #335561 !important;
+    border-bottom: 2px solid #b6c58c !important;
+}
+
+.table-custom thead th {
+    color: #b6c58c !important;
+    font-weight: 700 !important;
+    padding: 1.2rem 1rem !important;
+    border: none !important;
+    font-size: 0.95rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    background-color: #335561 !important;
+}
+
+.table-custom tbody {
+    background-color: #192b2f !important;
+}
+
+.table-custom tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: #192b2f !important;
+    transition: all 0.3s ease !important;
+}
+
+.table-custom tbody tr:hover {
+    background: rgba(182, 197, 140, 0.15) !important;
+}
+
+.table-custom tbody td {
+    color: #e8e8e8 !important;
+    padding: 1.2rem 1rem !important;
+    vertical-align: middle !important;
+    font-size: 0.95rem !important;
+    background-color: #192b2f !important;
+}
+
+/* badges */
+.badge-in-stock {
+    background: rgba(110, 120, 72, 0.2);
+    color: #b6c58c;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-low-stock {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-out-of-stock {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* title */
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
+    font-family: 'League Spartan', sans-serif;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #b6c58c;
+}
+
+/* alert */
+.alert-box {
+    background: rgba(255, 71, 87, 0.1);
+    border-left: 4px solid #ff4757;
+    border-radius: 8px;
+    padding: 1.2rem;
+}
+
+.alert-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 71, 87, 0.2);
+    color: #e8e8e8;
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-item-stock {
+    color: #ff4757;
+    font-weight: 600;
+}
+
+/* responsive */
+@media (min-width: 1500px) {
+    .stat-card {
+        padding: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 2.2rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 1499px) and (min-width: 1200px) {
+    .stat-card {
+        padding: 1.2rem;
+    }
+
+    .stat-value {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 1199px) and (min-width: 1024px) {
+    .stat-value {
+        font-size: 1.8rem;
+    }
+
+    .stat-label {
+        font-size: 0.85rem;
+    }
+
+    .section-title {
+        font-size: 1.2rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .table-custom thead th {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+
+    .table-custom tbody td {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 1023px) and (min-width: 768px) {
+    .col-lg-3,
+    .col-lg-6 {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .stat-value {
+        font-size: 1.6rem;
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .chart-container {
+        height: 280px;
+    }
+
+    .table-custom thead th,
+    .table-custom tbody td {
+        font-size: 0.85rem;
+        padding: 0.6rem;
+    }
+
+    .dashboard-card {
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 767px) and (min-width: 640px) {
+    .col-md-6 {
+        max-width: 100%;
+        flex: 0 0 100%;
+    }
+
+    .stat-value {
+        font-size: 1.4rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    .stat-icon {
+        font-size: 1.8rem;
+    }
+
+    .section-title {
+        font-size: 1rem;
+        margin-top: 1.2rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .table-custom thead th,
+    .table-custom tbody td {
+        font-size: 0.75rem;
+        padding: 0.5rem;
+    }
+
+    .badge-in-stock,
+    .badge-low-stock,
+    .badge-out-of-stock {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+
+    .dashboard-card {
+        padding: 1rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .alert-item {
+        padding: 0.6rem 0;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 639px) and (min-width: 500px) {
+    .stat-value {
+        font-size: 1.2rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 0.95rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .chart-container {
+        height: 220px;
+    }
+
+    .table-custom {
+        font-size: 0.7rem;
+    }
+
+    .table-custom thead th,
+    .table-custom tbody td {
+        padding: 0.4rem 0.3rem;
+    }
+
+    .dashboard-card {
+        padding: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .dashboard-card h5 {
+        font-size: 0.9rem !important;
+        margin-bottom: 0.8rem !important;
+    }
+}
+
+@media (max-width: 499px) {
+    .stat-value {
+        font-size: 1rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    .stat-icon {
+        font-size: 1.2rem;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        margin-top: 0.8rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .chart-container {
+        height: 200px;
+    }
+
+    .table-custom {
+        font-size: 0.65rem;
+    }
+
+    .table-custom thead th,
+    .table-custom tbody td {
+        padding: 0.3rem 0.2rem;
+    }
+
+    .dashboard-card {
+        padding: 0.8rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .dashboard-card h5 {
+        font-size: 0.8rem !important;
+        margin-bottom: 0.6rem !important;
+    }
+
+    .badge-in-stock,
+    .badge-low-stock,
+    .badge-out-of-stock {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.6rem;
+    }
+}

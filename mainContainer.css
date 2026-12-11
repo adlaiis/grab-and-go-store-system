@@ -1,0 +1,1143 @@
+@media (min-width: 500px) {
+  .sidebar {
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 3rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+  }
+
+  .company-name {
+    font-size: 0rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 0rem;
+  }
+
+  #icons {
+    font-size: 0rem;
+  }
+
+  .sidebar-tab {
+    padding: 10px 2px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    border-radius: 6px;
+    font-size: 0.4rem;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    padding: 10px 3.2px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.4rem;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+    font-size: 1rem;
+  }
+
+  #search-icon-container {
+    width: 5vw;
+    height: 1rem;
+  }
+
+  .searchbar {
+    height: 1rem;
+    font-size: 0.2rem;
+  }
+
+  .username {
+    font-size: 0.4rem;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: 0.4rem;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 28px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 4px 14px;
+    border-radius: 10px;
+    font-size: 0.5rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: #6e7848;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 0.5rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 640px) {
+  .sidebar {
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 0rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+  }
+
+  .company-name {
+    font-size: 1rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 0.7rem;
+  }
+
+  .sidebar-tab {
+    padding: 10px 2px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    border-radius: 6px;
+    font-size: 0.6rem;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    padding: 10px 3.2px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.6rem;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+    font-size: 1.5rem;
+  }
+
+  #search-icon-container {
+    width: 5vw;
+    height: 1rem;
+  }
+
+  .searchbar {
+    height: 1rem;
+    font-size: 0.2rem;
+  }
+
+  .username {
+    font-size: 0.5rem;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: 0.5rem;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 28px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: #6e7848;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+
+}
+
+@media (min-width: 768px) {
+  .sidebar {
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 2rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+  }
+
+  .company-name {
+    font-size: 0.9rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 0.5rem;
+  }
+
+  .sidebar-tab {
+    padding: 10px 8px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    border-radius: 6px;
+    font-size: 0.65rem;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    padding: 10px 10px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+    font-size: 2rem;
+  }
+
+  #search-icon-container {
+    width: 5vw;
+    height: 1.5rem;
+  }
+
+  .searchbar {
+    height: 1.5rem;
+    font-size: 0.6rem;
+  }
+
+  .username {
+    font-size: 0.7rem;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: 0.7rem;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 35px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: #6e7848;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 3rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+  }
+
+  .company-name {
+    font-size: 1.2rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 0.8rem;
+  }
+
+  .sidebar-tab {
+    padding: 10px 18px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    padding: 10px 18px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+  }
+
+  #search-icon-container {
+    width: 4vw;
+    height: 2rem;
+  }
+
+  .searchbar {
+    height: 2rem;
+    font-size: 0.8rem;
+  }
+
+  .username {
+    font-size: 1rem;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: 0.8rem;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 50px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: #6e7848;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sidebar {
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 4rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+  }
+
+  .company-name {
+    font-size: 1.5rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+
+  .sidebar-tab {
+    /* -2 */
+    padding: 10px 18px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    /* -2 */
+    padding: 10px 18px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+  }
+
+  #search-icon-container {
+    width: 3vw;
+    height: 3rem;
+  }
+
+  .searchbar {
+    height: 3rem;
+    font-size: 1.2rem;
+  }
+
+  .username {
+    font-size: larger;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: smaller;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 50px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: #6e7848;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+}
+
+@media (min-width: 1500px) {
+  /* for fixed sidebar */
+  .sidebar {
+    position: fixed !important;
+    height: 100vh !important;
+    background-color: #29404b;
+    color: #e8e8e8;
+  }
+
+  .company-logo {
+    width: 4.5rem;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .company-name-type {
+    font-family: "League Spartan", sans-serif;
+    font-size: large;
+  }
+
+  .company-name {
+    font-size: 2rem;
+  }
+
+  .company-type {
+    opacity: 0.7;
+    font-size: 1rem;
+  }
+
+  .sidebar-tab {
+    padding: 12px 20px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+  }
+
+  .sidebar-tab:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .logout {
+    padding: 12px 20px;
+    color: #e8e8e8;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+    position: fixed;
+    bottom: 20px;
+  }
+
+  .logout:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  .main {
+    background-color: #16252b;
+    color: #e8e8e8;
+    margin-left: 16.67% !important;
+  }
+
+  #title {
+    font-family: "League Spartan", sans-serif;
+    color: #e8e8e8;
+    font-size: 3rem;
+  }
+
+  #search-icon-container {
+    width: 3vw;
+    height: 3rem;
+  }
+
+  .searchbar {
+    height: 3rem;
+    font-size: 1.2rem;
+  }
+
+  .username {
+    font-size: 1.5rem;
+    color: #e8e8e8;
+  }
+
+  .user-position {
+    font-size: 1rem;
+    color: #e8e8e8;
+  }
+
+  .user-picture {
+    width: 60px;
+    border-radius: 50%;
+  }
+
+  .username-bg {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    border-radius: 6px;
+    color: #e8e8e8;
+  }
+
+  #hr {
+    border-top: 2px solid #e8e8e8;
+    opacity: 0.5;
+  }
+
+  .green-btn {
+    background-color: #bcc58c;
+    color: #29404b;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.5s ease;
+  }
+
+  .green-btn:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    color: #e8e8e8;
+  }
+
+  /* table css */
+  .custom-table {
+    margin-bottom: 5rem;
+  }
+
+  .custom-table th {
+    background: #335561 !important;
+    color: #e8e8e8 !important;
+    padding: 20px 8px !important;
+    font-weight: bold !important;
+    border: none;
+  }
+
+  .custom-table td {
+    border: none;
+    padding: 15px 8px !important;
+    color: #e8e8e8 !important;
+    background: #192b2f !important;
+  }
+
+  .edit-delete {
+    color: #e8e8e8 !important;
+    text-decoration: none !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    transition: 0.3s !important;
+  }
+
+  .edit-delete:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848) !important;
+    color: #e8e8e8 !important;
+    text-decoration: none !important;
+  }
+
+  /* sort-by-container */
+  .sort-container {
+    padding: 1.5rem;
+    background: white;
+    color: #29404b;
+  }
+
+  .green-btn.active-sort {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848) !important;
+  }
+
+  .field {
+    margin-top: 0.1rem;
+  }
+
+  .order {
+    margin-top: 0.1rem;
+  }
+
+  #apply-sort-btn {
+    width: 15rem;
+    margin-top: 1rem;
+  }
+
+  /* usersAddAccount.php */
+  .title {
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+
+  .label {
+    font-size: 1rem;
+    color: #bcc58c;
+    font-weight: bold;
+  }
+
+  /* users.php */
+  .delete-btn {
+    background: none;
+    border: none;
+    margin-bottom: 0.2rem;
+    color: #e8e8e8;
+  }
+
+  .delete-btn:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848) !important;
+    color: #e8e8e8 !important;
+    text-decoration: none !important;
+  }
+
+  /* button back to the top */
+  #backToTop {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: none;
+    background: #bcc58c;
+    color: #29404b;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  #backToTop:hover {
+    background: linear-gradient(180deg, #2a4a3d, #6e7848);
+    color: #e8e8e8;
+  }
+}
+
+@media (min-width: 500px) {
+  #search-icon-container {
+    width: 5vw !important;
+    height: 1rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .searchbar {
+    height: 1rem !important;
+    font-size: 0.2rem !important;
+  }
+}
+
+@media (min-width: 768px) {
+  #search-icon-container {
+    width: 5vw !important;
+    height: 1.5rem !important;
+  }
+
+  .searchbar {
+    height: 1.5rem !important;
+    font-size: 0.6rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  #search-icon-container {
+    width: 4vw !important;
+    height: 2rem !important;
+  }
+
+  .searchbar {
+    height: 2rem !important;
+    font-size: 0.8rem !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  #search-icon-container {
+    width: 3vw !important;
+    height: 3rem !important;
+  }
+
+  .searchbar {
+    height: 3rem !important;
+    font-size: 1.2rem !important;
+  }
+}
+
+@media (min-width: 500px) {
+  form:has(.searchbar) {
+    width: 8rem !important;
+  }
+
+  form:has(.searchbar) .input-group {
+    width: 100% !important;
+  }
+
+  .searchbar {
+    min-width: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  form:has(.searchbar) {
+    width: 11rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  form:has(.searchbar) {
+    width: 14rem !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  form:has(.searchbar) {
+    width: 18rem !important;
+  }
+}
+
+/* table css */
+.table.custom-table,
+.custom-table {
+  width: 100% !important;
+  min-width: 760px !important;
+  margin-bottom: 5rem !important;
+  border-collapse: collapse !important;
+  --bs-table-bg: #192b2f !important;
+  --bs-table-color: #e8e8e8 !important;
+  --bs-table-accent-bg: #192b2f !important;
+  --bs-table-striped-bg: #192b2f !important;
+  --bs-table-hover-bg: #2a4a3d !important;
+  --bs-table-active-bg: #192b2f !important;
+  --bs-table-border-color: rgba(232, 232, 232, 0.12) !important;
+}
+
+.table.custom-table th,
+.custom-table th {
+  background: #335561 !important;
+  color: #e8e8e8 !important;
+  padding: 16px 8px !important;
+  font-weight: bold !important;
+  border: none !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+}
+
+.table.custom-table td,
+.custom-table td {
+  background: #192b2f !important;
+  color: #e8e8e8 !important;
+  padding: 14px 8px !important;
+  border: none !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+}
+
+.table.custom-table tr,
+.custom-table tr {
+  border-bottom: 1px solid rgba(232, 232, 232, 0.08) !important;
+}
+
+.table.custom-table a,
+.custom-table a {
+  color: #e8e8e8;
+}
+
+.edit-delete {
+  color: #e8e8e8 !important;
+  text-decoration: none !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}
+
+.edit-delete:hover,
+.delete-btn:hover {
+  background: linear-gradient(180deg, #2a4a3d, #6e7848) !important;
+  color: #e8e8e8 !important;
+}
+
+.delete-btn {
+  background: none !important;
+  border: none !important;
+  color: #e8e8e8 !important;
+}
+
+/* sidebar */
+#mainContainer {
+  flex-wrap: nowrap !important;
+}
+
+.sidebar {
+  flex-shrink: 0;
+  min-height: 100vh !important;
+  align-self: stretch;
+}
+
+.main {
+  overflow-x: auto;
+}
+
+/* profile picture */
+.user-picture,
+.rounded-circle,
+#preview {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50% !important;
+}
+
+/* profile picture */
+.user-picture,
+.rounded-circle {
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50% !important;
+}
+
+/* action buttons */
+.action-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .5rem !important;
+}
+
+.action-icon,
+a.action-icon,
+button.action-icon {
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  background: rgba(255,255,255,.04) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease !important;
+}
+
+.action-icon.edit {
+  color: #b6c58c !important;
+}
+
+.action-icon.delete {
+  color: rgba(255,77,77,.92) !important;
+}
+
+.action-icon i,
+button.action-icon i {
+  color: inherit !important;
+}
+
+.action-icon.edit:hover {
+  background: rgba(182,197,140,.12) !important;
+  box-shadow: 0 0 0 3px rgba(182,197,140,.10), 0 10px 18px rgba(0,0,0,.25) !important;
+  transform: translateY(-1px);
+}
+
+.action-icon.delete:hover {
+  background: rgba(255,77,77,.10) !important;
+  box-shadow: 0 0 0 3px rgba(255,77,77,.10), 0 10px 18px rgba(0,0,0,.25) !important;
+  transform: translateY(-1px);
+}
+
+button.action-icon:focus,
+button.action-icon:active {
+  box-shadow: none !important;
+  outline: none !important;
+}

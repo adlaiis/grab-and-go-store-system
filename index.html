@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grab&Go – Mini Grocery Management System</title>
+    <meta name="description" content="A role-based point-of-sale and inventory system for a mini grocery, built with PHP and MySQL.">
+    <link rel="icon" href="photos/logo4.png">
+
+    <!-- same icons and fonts as the app -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400..800&family=Quicksand:wght@400..700&display=swap" rel="stylesheet">
+
+    <style>
+        /* colors taken from the app's own stylesheets */
+        :root {
+            --bg: #16252b;
+            --panel: #192b2f;
+            --sidebar: #29404b;
+            --teal: #335561;
+            --sage: #b6c58c;
+            --sage-hover: #a8b87a;
+            --mint: #b8d4a8;
+            --text: #e8e8e8;
+            --muted: #9fb3b8;
+            --line: rgba(255, 255, 255, 0.1);
+            --grad: linear-gradient(180deg, #2a4a3d, #6e7848);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'League Spartan', sans-serif; color: #fff; line-height: 1.15; }
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* buttons (same as the login button) */
+        .btn {
+            display: inline-flex; align-items: center; gap: .55rem;
+            padding: .8rem 1.4rem; border-radius: 8px;
+            font-weight: 700; font-size: .95rem; letter-spacing: .5px;
+            transition: all .3s ease; border: 1px solid transparent; cursor: pointer;
+        }
+        .btn-primary { background: var(--sage); color: var(--teal); text-transform: uppercase; }
+        .btn-primary:hover { background: var(--sage-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(182, 197, 140, .35); }
+        .btn-ghost { border-color: rgba(255, 255, 255, .25); color: var(--text); }
+        .btn-ghost:hover { background: var(--grad); border-color: transparent; }
+
+        /* nav (sidebar colors) */
+        nav {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(41, 64, 75, .92); backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+        nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .brand { display: flex; align-items: center; gap: .7rem; }
+        .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+        .brand-name { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: 1.3rem; color: #fff; line-height: 1; }
+        .brand-type { font-size: .7rem; letter-spacing: 1.5px; color: var(--mint); text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: .4rem; }
+        .nav-links a:not(.btn) { padding: .45rem .8rem; border-radius: 6px; font-weight: 600; font-size: .92rem; transition: .2s; }
+        .nav-links a:not(.btn):hover { background: var(--grad); }
+        .nav-links .btn { padding: .55rem 1.1rem; font-size: .85rem; margin-left: .4rem; }
+
+        /* hero */
+        .hero { padding: 5rem 0 4rem; }
+        .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; }
+        .eyebrow {
+            display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--sage); background: rgba(182, 197, 140, .1); border: 1px solid rgba(182, 197, 140, .25);
+            padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1.3rem;
+        }
+        .hero h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); margin-bottom: 1.1rem; }
+        .hero h1 span { color: var(--sage); }
+        .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 33rem; margin-bottom: 2rem; }
+        .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1.8rem; }
+
+        .demo-box {
+            display: inline-block; border: 1px dashed rgba(182, 197, 140, .45); border-radius: 10px;
+            padding: .85rem 1.1rem; font-size: .9rem; color: var(--muted);
+        }
+        .demo-box strong { color: var(--mint); }
+        .demo-box code {
+            font-family: ui-monospace, Consolas, monospace; font-size: .85rem; color: #fff;
+            background: rgba(255, 255, 255, .08); padding: .1rem .4rem; border-radius: 4px;
+        }
+
+        /* app preview, built with the dashboard's own card styles */
+        .preview {
+            background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+            overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+            display: grid; grid-template-columns: 120px 1fr;
+        }
+        .preview-side { background: var(--sidebar); padding: 1rem .7rem; }
+        .preview-side .mini-brand { display: flex; align-items: center; gap: .4rem; margin-bottom: 1rem; }
+        .preview-side .mini-brand img { width: 24px; height: 24px; border-radius: 50%; }
+        .preview-side .mini-brand span { font-family: 'League Spartan', sans-serif; font-weight: 700; font-size: .8rem; color: #fff; }
+        .preview-tab { font-size: .7rem; font-weight: 700; padding: .45rem .5rem; border-radius: 6px; margin-bottom: .25rem; color: var(--text); }
+        .preview-tab i { width: 14px; margin-right: .3rem; }
+        .preview-tab.active { background: var(--grad); }
+        .preview-main { padding: 1.1rem; }
+        .preview-title { font-family: 'League Spartan', sans-serif; font-size: 1rem; color: #fff; margin-bottom: .8rem; }
+        .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-bottom: .8rem; }
+        .stat-card {
+            background: linear-gradient(135deg, rgba(182, 197, 140, .1), rgba(110, 120, 72, .1));
+            border-left: 4px solid var(--sage); border-radius: 8px; padding: .6rem .7rem;
+        }
+        .stat-value { font-family: 'League Spartan', sans-serif; font-weight: 700; color: var(--sage); font-size: 1.05rem; }
+        .stat-label { font-size: .62rem; color: var(--mint); }
+        .chart-card { background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; }
+        .chart-card .label { font-size: .68rem; color: var(--mint); margin-bottom: .5rem; font-weight: 600; }
+        .bars { display: flex; align-items: flex-end; gap: 6%; height: 92px; padding: 0 .2rem; }
+        .bars div { flex: 1; background: var(--grad); border-radius: 4px 4px 0 0; }
+        .bars div:nth-child(6) { background: var(--sage); }
+        .low-stock { margin-top: .7rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+        .pill { font-size: .6rem; padding: .2rem .5rem; border-radius: 999px; background: rgba(255, 193, 7, .12); color: #ffc107; border: 1px solid rgba(255, 193, 7, .3); }
+
+        /* sections */
+        section { padding: 4.5rem 0; }
+        .section-head { text-align: center; max-width: 40rem; margin: 0 auto 2.8rem; }
+        .section-head h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: .7rem; }
+        .section-head p { color: var(--muted); }
+        .alt { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+        .grid { display: grid; gap: 1.2rem; }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .card {
+            background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 12px;
+            padding: 1.5rem; transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+        .card .icon {
+            width: 46px; height: 46px; border-radius: 10px; display: grid; place-items: center;
+            background: var(--grad); color: #fff; font-size: 1.15rem; margin-bottom: 1rem;
+        }
+        .card h3 { font-size: 1.2rem; margin-bottom: .45rem; }
+        .card p { color: var(--muted); font-size: .95rem; }
+
+        /* roles */
+        .role { border-left: 4px solid var(--sage); }
+        .role .role-name { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; }
+        .role .role-name i { color: var(--sage); font-size: 1.2rem; }
+        .role ul { list-style: none; }
+        .role li { padding: .4rem 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+        .role li:last-child { border-bottom: none; }
+        .role li i { color: var(--sage); width: 22px; }
+
+        /* security */
+        .security { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem 2rem; max-width: 900px; margin: 0 auto; }
+        .security div { display: flex; gap: .8rem; align-items: flex-start; }
+        .security i { color: var(--sage); margin-top: .3rem; }
+        .security strong { color: #fff; }
+        .security span { color: var(--muted); }
+
+        /* tech */
+        .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+        .chip {
+            padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: .92rem;
+            background: rgba(182, 197, 140, .08); border: 1px solid rgba(182, 197, 140, .3); color: var(--mint);
+        }
+
+        /* closing call to action */
+        .closing { text-align: center; }
+        .closing .card { max-width: 720px; margin: 0 auto; padding: 2.5rem 2rem; background: var(--grad); border: none; }
+        .closing .card:hover { transform: none; box-shadow: none; }
+        .closing h2 { margin-bottom: .6rem; }
+        .closing p { color: #e9eedb; margin-bottom: 1.6rem; }
+        .closing .cta { justify-content: center; margin-bottom: 0; }
+        .closing .btn-ghost { border-color: rgba(255, 255, 255, .5); }
+        .closing .btn-ghost:hover { background: rgba(255, 255, 255, .12); }
+
+        footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: .9rem; }
+        footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+        footer a:hover { color: var(--sage); }
+
+        /* phones and small tablets */
+        @media (max-width: 900px) {
+            .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .security { grid-template-columns: 1fr; }
+            .nav-links a:not(.btn) { display: none; }
+            .hero { padding-top: 3rem; }
+        }
+        @media (max-width: 480px) {
+            .preview { grid-template-columns: 1fr; }
+            .preview-side { display: none; }
+            .stat-row { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EDIT: replace both "yourusername" GitHub links below with your own repository link -->
+
+    <nav>
+        <div class="wrap">
+            <a href="#" class="brand">
+                <img src="photos/logo4.png" alt="Grab&Go logo">
+                <div>
+                    <div class="brand-name">Grab&amp;Go</div>
+                    <div class="brand-type">Mini Grocery</div>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#roles">Roles</a>
+                <a href="#security">Security</a>
+                <a href="https://github.com/yourusername/grab-and-go-store-system" target="_blank" rel="noopener">GitHub</a>
+                <a href="login.php" class="btn btn-primary">Log in</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- hero -->
+    <header class="hero">
+        <div class="wrap">
+            <div>
+                <span class="eyebrow">PHP &amp; MySQL · Point of Sale</span>
+                <h1>Run a mini grocery from <span>one dashboard</span>.</h1>
+                <p class="lead">
+                    Grab&amp;Go keeps inventory, sales and staff in one place. Stock updates the moment a sale is recorded,
+                    every action is logged, and each team member sees only the tools their role needs.
+                </p>
+                <div class="cta">
+                    <a href="login.php" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Try the live demo</a>
+                    <a href="https://github.com/yourusername/grab-and-go-store-system" class="btn btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> View the code</a>
+                </div>
+                <div class="demo-box">
+                    <strong><i class="fa-solid fa-key"></i> Demo logins</strong> &nbsp;
+                    <code>admin</code> <code>employee</code> <code>cashier</code> &nbsp;·&nbsp; password <code>demo1234</code>
+                </div>
+            </div>
+
+            <!-- preview drawn with the app's own dashboard styles -->
+            <div class="preview" aria-hidden="true">
+                <div class="preview-side">
+                    <div class="mini-brand"><img src="photos/logo4.png" alt=""><span>Grab&amp;Go</span></div>
+                    <div class="preview-tab active"><i class="fa fa-cubes"></i>Dashboard</div>
+                    <div class="preview-tab"><i class="fa fa-users"></i>Users</div>
+                    <div class="preview-tab"><i class="fa fa-list"></i>Logs</div>
+                    <div class="preview-tab"><i class="fa fa-database"></i>Inventory</div>
+                    <div class="preview-tab"><i class="fa fa-chart-area"></i>Transactions</div>
+                    <div class="preview-tab"><i class="fa fa-shopping-bag"></i>Sales</div>
+                </div>
+                <div class="preview-main">
+                    <div class="preview-title">Dashboard</div>
+                    <div class="stat-row">
+                        <div class="stat-card"><div class="stat-value">₱1,520</div><div class="stat-label">Today's sales</div></div>
+                        <div class="stat-card"><div class="stat-value">₱4,860</div><div class="stat-label">This week</div></div>
+                        <div class="stat-card"><div class="stat-value">208</div><div class="stat-label">Items in stock</div></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="label">Sales – last 7 days</div>
+                        <div class="bars">
+                            <div style="height:38%"></div><div style="height:55%"></div><div style="height:42%"></div>
+                            <div style="height:70%"></div><div style="height:58%"></div><div style="height:92%"></div><div style="height:64%"></div>
+                        </div>
+                        <div class="low-stock">
+                            <span class="pill"><i class="fa fa-triangle-exclamation"></i> Low stock: Colgate (1)</span>
+                            <span class="pill">Rebisco Crackers (4)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- features -->
+    <section id="features" class="alt">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Everything a small store needs</h2>
+                <p>Built around the daily work of a mini grocery: selling, restocking, and knowing who did what.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Live dashboard</h3>
+                    <p>Today's, weekly and monthly sales, a 7-day sales trend, stock status charts and low-stock alerts.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <h3>Inventory</h3>
+                    <p>Add, edit and search products with auto-generated product codes, prices and stock levels.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-cash-register"></i></div>
+                    <h3>Sales that update stock</h3>
+                    <p>Recording a sale deducts stock automatically and blocks overselling. Each sale saves as a single database transaction.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-envelope-circle-check"></i></div>
+                    <h3>OTP account activation</h3>
+                    <p>New accounts receive their login details and a 6-digit verification code by email.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h3>Activity log</h3>
+                    <p>Every login, logout, create, edit and delete is recorded with the user and the time.</p>
+                </div>
+                <div class="card">
+                    <div class="icon"><i class="fa-solid fa-user-pen"></i></div>
+                    <h3>Profiles</h3>
+                    <p>Users update their own name, login details and profile photo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- roles -->
+    <section id="roles">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Three roles, three views</h2>
+                <p>Each account lands on its own dashboard, and every page checks the role before it loads.</p>
+            </div>
+            <div class="grid grid-3">
+                <div class="card role">
+                    <div class="role-name"><i class="fa-solid fa-user-shield"></i><h3>Admin</h3></div>
+                    <ul>
+                        <li><i class="fa fa-cubes"></i>Dashboard</li>
+                        <li><i class="fa fa-users"></i>User accounts</li>
+                        <li><i class="fa fa-list"></i>Activity logs</li>
+                        <li><i class="fa fa-database"></i>Inventory</li>
+                        <li><i class="fa fa-chart-area"></i>Transactions</li>
+                        <li><i class="fa fa-shopping-bag"></i>Sales</li>
+                    </ul>
+                </div>
+                <div class="card role">
+                    <div class="role-name"><i class="fa-solid fa-user-tie"></i><h3>Employee</h3></div>
+                    <ul>
+                        <li><i class="fa fa-cubes"></i>Dashboard</li>
+                        <li><i class="fa fa-database"></i>Inventory</li>
+                        <li><i class="fa fa-chart-area"></i>Transactions</li>
+                        <li><i class="fa fa-shopping-bag"></i>Sales</li>
+                    </ul>
+                </div>
+                <div class="card role">
+                    <div class="role-name"><i class="fa-solid fa-cash-register"></i><h3>Cashier</h3></div>
+                    <ul>
+                        <li><i class="fa fa-cubes"></i>Dashboard</li>
+                        <li><i class="fa fa-chart-area"></i>Transactions</li>
+                        <li><i class="fa fa-shopping-bag"></i>Sales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- security -->
+    <section id="security" class="alt">
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Built with security in mind</h2>
+                <p>The basics that keep a real store's data safe.</p>
+            </div>
+            <div class="security">
+                <div><i class="fa-solid fa-shield-halved"></i><p><strong>Prepared statements.</strong> <span>User input never becomes part of an SQL query, which blocks SQL injection.</span></p></div>
+                <div><i class="fa-solid fa-lock"></i><p><strong>Hashed passwords.</strong> <span>Stored with bcrypt. Older MD5 passwords upgrade automatically on login.</span></p></div>
+                <div><i class="fa-solid fa-user-lock"></i><p><strong>Role-protected pages.</strong> <span>Typing another role's page address sends you back to the login page.</span></p></div>
+                <div><i class="fa-solid fa-image"></i><p><strong>Safe uploads.</strong> <span>Profile photos must be real images and are saved under random names.</span></p></div>
+                <div><i class="fa-solid fa-code"></i><p><strong>Escaped output.</strong> <span>Data shown on screen is escaped to prevent cross-site scripting.</span></p></div>
+                <div><i class="fa-solid fa-key"></i><p><strong>Secrets kept out of code.</strong> <span>Database and email passwords live in a config file that isn't published.</span></p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- tech -->
+    <section>
+        <div class="wrap">
+            <div class="section-head">
+                <h2>Tech stack</h2>
+            </div>
+            <div class="chips">
+                <span class="chip">PHP 8</span>
+                <span class="chip">MySQL / MariaDB</span>
+                <span class="chip">JavaScript</span>
+                <span class="chip">Bootstrap 5</span>
+                <span class="chip">Chart.js</span>
+                <span class="chip">PHPMailer</span>
+                <span class="chip">SweetAlert2</span>
+                <span class="chip">Font Awesome</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- closing call to action -->
+    <section class="closing">
+        <div class="wrap">
+            <div class="card">
+                <h2>See it in action</h2>
+                <p>Log in with any demo account and try recording a sale. Watch the stock and the dashboard update.</p>
+                <div class="cta">
+                    <a href="login.php" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i> Open the demo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="wrap">
+            <div>Grab&amp;Go · Final project for ICS2609, University of Santo Tomas</div>
+            <div><a href="https://github.com/yourusername/grab-and-go-store-system" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code</a></div>
+        </div>
+    </footer>
+
+</body>
+</html>

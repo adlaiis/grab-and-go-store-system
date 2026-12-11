@@ -1,0 +1,10 @@
+# real passwords (copy config.example.php to config.php)
+config.php
+
+# installed by Composer (run: composer install)
+vendor/
+
+# photos uploaded by users
+user_photos/*
+!user_photos/default-photo.png
+!user_photos/.htaccess

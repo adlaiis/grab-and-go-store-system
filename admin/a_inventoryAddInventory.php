@@ -1,0 +1,210 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Admin') {
+    header("Location: ../login.php");
+    exit;
+}
+require_once "../databaseConnection.php";
+require_once "../helpers.php";
+require_once "../refresh.php";
+
+// ---- save (Post/Redirect/Get)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveInventory'])) {
+    if (!form_token_use()) {
+        flash("info", "Already saved", "This form was already submitted, so it wasn't saved again.");
+        redirect_to("a_inventory.php");
+    }
+    $in = validate_product_input($_POST['product_name'] ?? '', $_POST['description'] ?? '', $_POST['price'] ?? '', $_POST['quantity_available'] ?? '');
+    if (!$in['success']) {
+        flash("error", "Not saved", $in['message']);
+        redirect_to("a_inventoryAddInventory.php");
+    }
+    db_query($conn, "INSERT INTO products (product_name, description, price, quantity_available) VALUES (?, ?, ?, ?)",
+        "ssdi", $in['name'], $in['description'], $in['price'], $in['quantity']);
+    $product_id = $conn->insert_id;
+    db_query($conn, "UPDATE products SET product_code = CONCAT('P-', ?) WHERE product_id = ?", "ii", $product_id, $product_id);
+    log_activity($conn, "Added Product: ".$in['name'], (int)$_SESSION['user_id']);
+    flash("success", "Saved", "Product added successfully.");
+    redirect_to("a_inventory.php");
+}
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory</title>
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/mainContainer.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../css/inventory.css?v=<?php echo time(); ?>">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- fonts:quicksand, league spartan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body style="font-family: 'Quicksand', sans-serif; background:#16252b;">
+    <div class="container-fluid">
+        <div class="row" id="mainContainer">
+            <!-- sidebar-left -->
+            <div class="col-2 sidebar min-vh-100">
+                <!-- company name and logo -->
+                <div class="px-2 py-4">
+                    <div class="d-flex align-items-center gap-2">
+
+                        <!-- logo -->
+                        <img src="../photos/logo4.png" alt="logo" class="company-logo">
+
+                        <!-- text -->
+                        <div class="d-flex flex-column company-name-type">
+                            <div class="company-name fw-bold text-white">Grab&Go</div>
+                            <div class="company-type">Mini Grocery</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- naviagtion tabs -->
+                <div class="d-flex flex-column">
+
+                    <a href="a_dashboard.php" class=" sidebar-tab fw-bold">
+                        <i class="fa fa-cubes me-2"></i>Dashboard
+                    </a>
+
+                    <a href="a_users.php" class="sidebar-tab fw-bold">
+                        <i class="fa fa-users me-2"></i>Users
+                    </a>
+
+                    <a href="a_activityLogs.php" class="sidebar-tab fw-bold">
+                        <i class="fa fa-list me-2"></i>Activity Logs
+                    </a>
+
+                    <a href="a_inventory.php" class="sidebar-tab fw-bold"
+                        style="background: linear-gradient(180deg, #2a4a3d, #6e7848) !important; border-radius: 6px; color: #fff;">
+                        <i class="fa fa-database me-2"></i>Inventory
+                    </a>
+
+                    <a href="a_transactions.php" class="sidebar-tab fw-bold">
+                        <i class="fa fa-area-chart me-2"></i>Transactions
+                    </a>
+
+                    <a href="a_sales.php" class="sidebar-tab fw-bold">
+                        <i class="fa fa-shopping-bag me-2"></i>Sales
+                    </a>
+
+                    <a href="../logout.php" class="logout fw-bold">
+                        <i class="fa fa-sign-out me-2"></i>Log Out
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- content-right -->
+            <div class="col main">
+                <!-- header -->
+                <div class="row pt-4 pb-1 align-items-center">
+
+                    <!-- Title -->
+                    <div class="col ps-5 fw-bold text-start" id="title">
+                        Inventory
+                    </div>
+
+                    <!-- Profile -->
+                    <div class="col d-flex justify-content-end pe-4">
+                        <div class="d-flex align-items-center gap-3">
+
+                            <!-- name and role -->
+                            <div class="d-flex flex-column align-items-end">
+
+                                <div class="username fw-bold text-end pb-1">
+                                    <?php echo htmlspecialchars($_SESSION['full_name'] ?? ''); ?>
+                                </div>
+
+                                <div class="username-bg d-inline-flex align-items-center px-3">
+                                    <span class="user-position d-flex align-items-center">
+                                        <i class="fa fa-user text-white me-2"></i><?php echo htmlspecialchars($_SESSION['role'] ?? ''); ?></span>
+                                </div>
+
+                            </div>
+
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? 'default-photo.png'); ?>"
+                                alt=""
+                                class="user-picture"
+                            >
+
+                        </div>
+                    </div>
+                </div>
+
+                <hr id="hr">
+
+                <!-- main content -->
+                <div class="row">
+                    <div class="col px-4">
+                        <form action="" method="post">
+                            <?php echo form_token_field(); ?>
+                            <div class="d-flex align-items-center pt-2">
+                                <div class="me-2 title inventory-add-heading">Add Inventory Product</div>
+                                <hr class="flex-grow-1">
+                            </div>
+
+                            <div class="row mt-3">
+                                <div class="col ps-5">
+                                    <label class="form-label label">Product Name</label>
+                                    <input type="text" name="product_name" maxlength="100" class="form-control input" placeholder="Enter product name" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col ps-5">
+                                    <label class="form-label label">Description</label>
+                                    <textarea name="description" maxlength="1000" class="form-control input" rows="3" placeholder="Enter description (optional)"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col ps-5">
+                                    <label class="form-label label">Price</label>
+                                    <input type="number" name="price" min="0" class="form-control input" step="0.01" placeholder="Enter price" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col ps-5">
+                                    <label class="form-label label">Quantity Available</label>
+                                    <input type="number" name="quantity_available" class="form-control input" placeholder="Enter available quantity" min="0" required>
+                                </div>
+                            </div>
+
+                            <div class="row mt-5 text-end">
+                                <div class="col">
+                                    <a href="a_inventory.php"><input type="button" value="Cancel" class="green-btn me-3"></a>
+                                    <input type="submit" value="Save" class="green-btn" name="saveInventory">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- bootstrap link -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<!-- sweet alert link -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- logout -->
+<script src="../logoutConfirm.js"></script>
+
+<!-- profile link -->
+<script src="../profileLink.js"></script>
+<!-- saved/deleted messages, and double-click protection -->
+<?php flash_render(); ?>
+<script src="../formGuard.js"></script>
+</body>
+
+</html>
