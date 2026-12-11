@@ -115,7 +115,7 @@
 
 .badge-out-of-stock {
     background: rgba(255, 71, 87, 0.2);
-    color: #ff4757;
+    color: #ff6b78;
     padding: 0.4rem 0.8rem;
     border-radius: 20px;
     font-size: 0.8rem;
@@ -137,7 +137,7 @@
 /* alert */
 .alert-box {
     background: rgba(255, 71, 87, 0.1);
-    border-left: 4px solid #ff4757;
+    border-left: 4px solid #ff6b78;
     border-radius: 8px;
     padding: 1.2rem;
 }
@@ -155,7 +155,7 @@
 }
 
 .alert-item-stock {
-    color: #ff4757;
+    color: #ff6b78;
     font-weight: 600;
 }
 

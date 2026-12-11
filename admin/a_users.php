@@ -2,8 +2,14 @@
 session_start();
 
 //role protection for every page - ADMIN
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'Admin') {
+// not logged in -> login page; logged in with another role -> that role's own dashboard
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
+    exit;
+}
+if (($_SESSION['role'] ?? '') !== 'Admin') {
+    $home = ['Admin' => 'admin/a_dashboard.php', 'Employee' => 'employee/e_dashboard.php', 'Cashier' => 'cashier/c_dashboard.php'];
+    header("Location: ../" . ($home[$_SESSION['role'] ?? ''] ?? 'logout.php'));
     exit;
 }
 
@@ -42,15 +48,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Users</title>
-    <script src="https://use.fontawesome.com/0c7a3095b5.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="../mainContainer.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../mainContainer.css?v=2">
    
     <!-- fonts:quicksand, league spartan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">     
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">     
+    <link rel="stylesheet" href="../css/app.css?v=4">
 </head>
 
 
@@ -102,9 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                     </a>
 
 
-                    <a href="a_transactions.php" class="sidebar-tab fw-bold">
-                    <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
 
                     <a href="a_sales.php" class="sidebar-tab fw-bold">
@@ -125,13 +129,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                 <!-- header -->
                 <div class="row header pt-4 pb-1 align-items-center">
                     <!-- Title -->
-                    <div class="col ps-5 fw-bold text-start" id="title">
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">
                         Users
                     </div>
 
                     <!-- Search -->
                     <div class="col d-flex justify-content-center align-items-center">
                         <form action="a_users.php" method="post">
+                            <?php echo keep_sort_fields(); ?>
                             <div class="input-group mb-4">
                                 <!-- input -->
                                 <input 
@@ -171,7 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
                             </div>
 
-                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? 'default-photo.png'); ?>" alt="" class="user-picture">
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? 'default-photo.png'); ?>" alt="Edit your profile" class="user-picture">
                         </div>
                     </div>
                 </div>
@@ -208,6 +213,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
                                 <div class="dropdown-menu sort-container " >
                                     <form action="a_users.php" method="post">
+                                        <?php echo keep_search_fields('searchinput'); ?>
                                         <span class="fw-bold sort-title">Sort By</span>
 
                                         <div class="field">
@@ -356,14 +362,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                                             echo "<td>".htmlspecialchars($fieldnames['status'] ?? '')."</td>";
                                             echo "<td>
                                                 <span class='action-icons'>
-                                                    <a class='action-icon edit' href='a_usersEdit.php?id=".$fieldnames['user_id']."' title='Edit'>
+                                                    <a class='action-icon edit' href='a_usersEdit.php?id=".$fieldnames['user_id']."' title='Edit' aria-label='Edit'>
                                                         <i class='fa-solid fa-pen-to-square'></i>
                                                     </a>
 
                                                     <form method='POST' action='a_users.php' style='display:inline; margin:0;' onsubmit='return confirmDelete(event)'>
                                                         <input type='hidden' name='user_id' value='".$fieldnames['user_id']."'>
                                                         <input type='hidden' name='delete' value='1'>
-                                                        <button type='submit' name='delete' class='btn p-0 action-icon delete' title='Delete' style='background:none;border:none;'>
+                                                        <button type='submit' name='delete' class='btn p-0 action-icon delete' title='Delete' aria-label='Delete' style='background:none;border:none;'>
                                                             <i class='fa-solid fa-trash'></i>
                                                         </button>
                                                     </form>
@@ -447,7 +453,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 <script src="../profileLink.js"></script>
 <!-- saved/deleted messages, and double-click protection -->
 <?php flash_render(); ?>
-<script src="../formGuard.js"></script>
+<script src="../formGuard.js?v=2"></script>
+<script src="../mobileNav.js?v=4"></script>
 </body>
 </html>
 

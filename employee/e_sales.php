@@ -2,13 +2,20 @@
 session_start();
 
 //role protection for every page - EMPLOYEE
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Employee') {
+// not logged in -> login page; logged in with another role -> that role's own dashboard
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
+    exit;
+}
+if (($_SESSION['role'] ?? '') !== 'Employee') {
+    $home = ['Admin' => 'admin/a_dashboard.php', 'Employee' => 'employee/e_dashboard.php', 'Cashier' => 'cashier/c_dashboard.php'];
+    header("Location: ../" . ($home[$_SESSION['role'] ?? ''] ?? 'logout.php'));
     exit;
 }
 
 require_once "../databaseConnection.php";
 require_once "../helpers.php";
+require_once "../salesTable.php";
 require_once "../refresh.php";
 
 $searchinput = $_POST['searchinput'] ?? '';
@@ -18,7 +25,7 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
 
 // ---- delete: removes the sale and its transaction, and returns the items to stock
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
-    $transactionId = transaction_id_for_sale($conn, (int)($_POST['sales_id'] ?? 0));
+    $transactionId = isset($_POST['transaction_id']) ? (int)$_POST['transaction_id'] : transaction_id_for_sale($conn, (int)($_POST['sales_id'] ?? 0));
     $del = delete_sale_and_restore_stock($conn, $transactionId);
     if ($del['success']) {
         log_activity($conn, "Deleted Sale #".$del['sale_id']." and Transaction #".$del['transaction_id']." (".$del['quantity']." returned to stock)", (int)$_SESSION['user_id']);
@@ -40,14 +47,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
     <!-- font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="../mainContainer.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="../css/sales.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../mainContainer.css?v=2">
+    <link rel="stylesheet" href="../css/sales.css?v=2">
 
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/app.css?v=4">
 </head>
 <body style="font-family: 'Quicksand', sans-serif; background:#16252b;">
 
@@ -78,9 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                         <i class="fa fa-database me-2"></i>Inventory
                     </a>
 
-                    <a href="e_transactions.php" class="sidebar-tab fw-bold">
-                        <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
                     <a href="e_sales.php" class="sidebar-tab fw-bold"
                         style="background: linear-gradient(180deg, #2a4a3d, #6e7848) !important; border-radius: 6px; color: #fff;">
@@ -100,13 +106,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                 <div class="row header pt-4 pb-1 align-items-center">
 
                     <!-- Title -->
-                    <div class="col ps-5 fw-bold text-start" id="title">
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">
                         Sales
                     </div>
 
                     <!-- Search -->
                     <div class="col d-flex justify-content-center align-items-center">
                         <form action="e_sales.php" method="post">
+                            <?php echo keep_sort_fields(); ?>
                             <div class="input-group mb-4">
                                 <input
                                     type="search"
@@ -129,18 +136,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
                             <div class="d-flex flex-column align-items-end">
                                 <div class="username fw-bold text-end pb-1">
-                                    <?php echo $_SESSION['full_name'] ?? ''; ?>
+                                    <?php echo htmlspecialchars($_SESSION['full_name'] ?? ''); ?>
                                 </div>
 
                                 <div class="username-bg d-inline-flex align-items-center px-3">
                                     <span class="user-position d-flex align-items-center">
                                         <i class="fa fa-user text-white me-2"></i>
-                                        <?php echo $_SESSION['role'] ?? ''; ?>
+                                        <?php echo htmlspecialchars($_SESSION['role'] ?? ''); ?>
                                     </span>
                                 </div>
                             </div>
 
-                            <img src="../<?php echo $_SESSION['img_path'] ?? ''; ?>"
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? ''); ?>"
                                  alt=""
                                  class="rounded-circle me-2"
                                  width="40"
@@ -178,40 +185,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
                                 <div class="dropdown-menu sort-container " >
                                     <form action="e_sales.php" method="post">
+                                        <?php echo keep_search_fields('searchinput'); ?>
                                         <span class="fw-bold sort-title">Sort By</span>
 
-                                        <div class="field">
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="sales_id" class="form-check-input sort-option" required
-                                                <?php if($sort_field == 'sales_id') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Sales ID</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="transaction_id" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'transaction_id') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Transaction ID</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="total_amount" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'total_amount') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Total Amount</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="payment_method" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'payment_method') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Payment Method</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="sales_date" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'sales_date') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Sale Date</label>
-                                            </div>
-                                        </div>
-
+                                        <?php echo sales_sort_options_html(); ?>
                                         <hr>
 
                                         <span class="fw-bold sort-title">Order</span>
@@ -219,13 +196,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
                                         <div class="order">
                                             <div class="form-check">
                                                 <input type="radio" name="sort_order" value="ASC" class="form-check-input sort-option" required
-                                                <?php if($sort_order == 'ASC') echo 'checked'; ?>>
+                                                <?php if(sales_list_sort()[1] == 'ASC') echo 'checked'; ?>>
                                                 <label class="form-check-label sort-option">Ascending</label>
                                             </div>
 
                                             <div class="form-check">
                                                 <input type="radio" name="sort_order" value="DESC" class="form-check-input sort-option"
-                                                <?php if($sort_order == 'DESC') echo 'checked'; ?>>
+                                                <?php if(sales_list_sort()[1] == 'DESC') echo 'checked'; ?>>
                                                 <label class="form-check-label sort-option">Descending</label>
                                             </div>
                                         </div>
@@ -241,108 +218,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
 
                             <a href="e_salesAdd.php">
                                 <button type="submit" class="green-btn">
-                                    <i class="fa fa-plus me-2"></i>Add Sale
+                                    <i class="fa fa-plus me-2"></i>New Sale
                                 </button>
                             </a>
                         </div>
 
-                        <!-- table display -->
+                        <!-- table display: one row per sale (product, quantity, total, payment, date) -->
                         <div class="mt-4">
-                            <?php
-                                $sort_field = "sales_date"; // default
-                                $sort_order = "DESC";    // default
-
-                                if (isset($_POST['apply-sort-btn'])) {
-                                    $allowed_fields = ['sales_id', 'transaction_id', 'total_amount', 'payment_method', 'sales_date'];
-                                    $allowed_order = ['ASC', 'DESC'];
-
-                                    if (in_array($_POST['sort_field'], $allowed_fields)) {
-                                        $sort_field = $_POST['sort_field'];
-                                    }
-
-                                    if (in_array($_POST['sort_order'], $allowed_order)) {
-                                        $sort_order = $_POST['sort_order'];
-                                    }
-                                }
-
-                                if (isset($_POST['btnsearch'])) {
-                                    $searchinput = trim($_POST['searchinput'] ?? '');
-
-                                    if ($searchinput !== '') {
-                                        $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                                FROM sales
-                                                WHERE
-                                                    sales_id LIKE ? OR
-                                                    transaction_id LIKE ? OR
-                                                    total_amount LIKE ? OR
-                                                    payment_method LIKE ? OR
-                                                    sales_date LIKE ?
-                                                ORDER BY $sort_field $sort_order";
-                                        // search text is bound as a parameter (prepared statement), never pasted into the SQL
-                                        $searchParams = ["%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%"];
-                                    } else {
-                                        $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                                FROM sales
-                                                ORDER BY $sort_field $sort_order";
-                                    }
-                                } else {
-                                    $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                            FROM sales
-                                            ORDER BY $sort_field $sort_order";
-                                }
-
-                                $result = !empty($searchParams ?? []) ? db_query($conn, $sql, str_repeat("s", count($searchParams)), ...$searchParams) : $conn->query($sql);
-
-                                if ($result && $result->num_rows > 0) {
-                            ?>
-                            <table class="table text-center custom-table" id="salesTable">
-                                <tr>
-                                    <th>SALES ID</th>
-                                    <th>TRANSACTION ID</th>
-                                    <th>TOTAL AMOUNT</th>
-                                    <th>PAYMENT METHOD</th>
-                                    <th>SALE DATE</th>
-                                    <th>ACTION</th>
-                                </tr>
-
-                                <?php
-                                    foreach ($result as $row) {
-                                        $amount = (float)($row['total_amount'] ?? 0);
-
-                                        echo "<tr>";
-                                        echo "<td>" . htmlspecialchars($row['sales_id']) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['transaction_id']) . "</td>";
-                                        echo "<td>₱" . htmlspecialchars(number_format($amount, 2)) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['payment_method']) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['sales_date']) . "</td>";
-
-                                        //actions
-                                        echo "<td>
-                                            <span class='action-icons'>
-                                                <a class='action-icon edit' href='e_salesEdit.php?id=" . urlencode($row['sales_id']) . "' title='Edit'>
-                                                    <i class='fa-solid fa-pen-to-square'></i>
-                                                </a>
-
-                                                <form method='POST' action='e_sales.php' style='display:inline; margin:0;' onsubmit='return confirmDelete(event)'>
-                                                    <input type='hidden' name='sales_id' value='" . htmlspecialchars($row['sales_id']) . "'>
-                                                    <input type='hidden' name='delete' value='1'>
-                                                    <button type='submit' name='delete' class='btn p-0 action-icon delete' title='Delete' style='background:none;border:none;'>
-                                                        <i class='fa-solid fa-trash'></i>
-                                                    </button>
-                                                </form>
-                                            </span>
-                                        </td>";
-
-                                        echo "</tr>";
-                                    }
-                                ?>
-                            </table>
-
-                            <?php
-                                } else {
-                                    echo '<div class="text-center fw-bold mt-3 text-white">No record found.</div>';
-                                }
-                            ?>
+                            <?php sales_list_render($conn, ["page" => "e_sales.php", "edit" => "e_salesEdit.php", "delete" => true]); ?>
                         </div>
 
                         <!-- pagination -->
@@ -417,7 +300,8 @@ function confirmDelete(event) {
 </script>
 <!-- saved/deleted messages, and double-click protection -->
 <?php flash_render(); ?>
-<script src="../formGuard.js"></script>
+<script src="../formGuard.js?v=2"></script>
+<script src="../mobileNav.js?v=4"></script>
 </body>
 </html>
 

@@ -20,18 +20,19 @@ Built with PHP, MySQL and Bootstrap as the final project for **ICS2609** at the 
 
 | Role | Can access |
 |---|---|
-| Admin | Dashboard, Users, Activity Logs, Inventory, Transactions, Sales |
-| Employee | Dashboard, Inventory, Transactions, Sales |
-| Cashier | Dashboard, Transactions, Sales |
+| Admin | Dashboard, Users, Activity Logs, Inventory, Sales |
+| Employee | Dashboard, Inventory, Sales |
+| Cashier | Dashboard, Sales |
 
 **Store operations**
 - **Dashboard:** today's, weekly and monthly sales, a 7-day sales trend chart, an inventory status chart, and low-stock alerts (Chart.js)
 - **Inventory:** add, edit and delete products with auto-generated product codes (`P-41`)
-- **Sales and transactions:** record a sale and stock is deducted automatically. Overselling is blocked. Editing a sale adjusts the stock up or down to match, and deleting one returns its items to stock. Each sale runs inside a **database transaction**, so a failure part-way never leaves stock and sales out of sync.
+- **Sales:** one list showing each sale's product, quantity, total, payment and date. The **New Sale** form finds products by name or code, shows stock and a live total, and defaults to Cash and the current time. Stock is deducted automatically. Overselling is blocked. Editing a sale adjusts the stock up or down to match, and deleting one returns its items to stock. Each sale runs inside a **database transaction**, so a failure part-way never leaves stock and sales out of sync.
 - **Archiving:** deleting a product that has sales history archives it instead, so past sales and reports stay intact.
 - **No duplicate sales:** forms redirect after saving (Post/Redirect/Get) and carry a one-time token, so refreshing, pressing Back or double-clicking can't record a sale twice.
 - **Activity logs:** every login, logout, create, edit and delete is recorded with the user and time
-- **Search and sort** on every table
+- **Search and sort** on every table (sorting keeps your search, and searching keeps your sort)
+- **Works on phones:** below 768px the sidebar becomes a slide-out menu, tables scroll sideways, and buttons are finger-sized
 
 ## Security
 
@@ -42,6 +43,13 @@ Built with PHP, MySQL and Bootstrap as the final project for **ICS2609** at the 
 - Output escaped with `htmlspecialchars()` to prevent cross-site scripting (XSS)
 - Every form is validated on the server too (whole-number quantities, no future dates, known payment methods, no negative prices or stock), so tampered requests are refused
 - Admins can't delete their own account, and the last admin can't be deleted or demoted
+- Opening a page for another role sends you to your own dashboard; opening the login page while logged in does the same
+
+## Accessibility
+
+- Text and buttons meet WCAG AA contrast (4.5:1)
+- Page titles are headings, icon buttons have labels, and the mobile menu works with the keyboard (Escape closes it)
+- Touch targets on phones are at least 44px
 - OTP codes come from a cryptographically secure generator and only work for the account that just logged in
 - Database and email passwords live in `config.php`, which is kept out of the repository
 
@@ -84,16 +92,19 @@ The demo sales are dated relative to the day you import them, so the dashboard a
 admin/       pages for the Admin role (a_*.php)
 employee/    pages for the Employee role (e_*.php)
 cashier/     pages for the Cashier role (c_*.php)
-css/         page styles
+css/         page styles; css/app.css holds the mobile layout and accessibility fixes
 login.php, otpVerification.php, logout.php, profileEdit.php
-helpers.php              shared logic: sales/stock updates, activity log, email, uploads
+helpers.php              shared logic: sales/stock updates, validation, activity log, email, uploads, flash messages
+salesTable.php           the Sales list shared by all three roles
 databaseConnection.php   DB connection and the db_query() prepared-statement helper
 config.example.php       settings template (copy to config.php)
 database.sql             database structure and demo data (first-time setup)
-index.html               landing page (project overview and demo logins)
 reset_demo_data.sql      wipes a demo database and reloads fresh demo data
 migrations/              one-off changes for databases created before an update
+index.html               landing page (project overview and demo logins)
+productPicker.js         New Sale form: product search, stock and live total
 formGuard.js             stops double submits on save forms
+mobileNav.js             slide-out menu and scrollable tables on phones
 ```
 
 ## Team

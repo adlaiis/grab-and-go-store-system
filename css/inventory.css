@@ -10,7 +10,7 @@
 /* add button */
 .btn-add-product {
     background: linear-gradient(135deg, #b6c58c, #a8b87a);
-    color: #335561;
+    color: #2b4852;
     border: none;
     padding: 0.8rem 1.5rem;
     border-radius: 8px;
@@ -25,7 +25,7 @@
     background: linear-gradient(135deg, #a8b87a, #96a668);
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(182, 197, 140, 0.3);
-    color: #335561;
+    color: #2b4852;
 }
 
 .btn-add-product:active {
@@ -235,7 +235,7 @@ button.action-icon i{
   --inv-panel: rgba(25,43,47,.92);
   --inv-panel-hover: rgba(42,74,61,.75);
   --inv-text: #e8e8e8;
-  --inv-danger: #ff4d4d;
+  --inv-danger: #ff6b78;
   --inv-warn: #ffc107;
 }
 

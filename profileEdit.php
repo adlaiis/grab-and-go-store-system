@@ -25,7 +25,6 @@ $dashboardLink = "dashboard.php";
 $usersLink = "users.php";
 $activityLink = "activityLogs.php";
 $inventoryLink = "inventory.php";
-$transactionsLink = "transactions.php";
 $salesLink = "sales.php";
 
 if ($_SESSION['role'] == "Admin") {
@@ -33,16 +32,13 @@ if ($_SESSION['role'] == "Admin") {
     $usersLink = "admin/a_users.php";
     $activityLink = "admin/a_activityLogs.php";
     $inventoryLink = "admin/a_inventory.php";
-    $transactionsLink = "admin/a_transactions.php";
     $salesLink = "admin/a_sales.php";
 } elseif ($_SESSION['role'] == "Employee") {
     $dashboardLink = "employee/e_dashboard.php";
     $inventoryLink = "employee/e_inventory.php";
-    $transactionsLink = "employee/e_transactions.php";
     $salesLink = "employee/e_sales.php";
 } elseif ($_SESSION['role'] == "Cashier") {
     $dashboardLink = "cashier/c_dashboard.php";
-    $transactionsLink = "cashier/c_transactions.php";
     $salesLink = "cashier/c_sales.php";
 }
 ?>
@@ -53,14 +49,16 @@ if ($_SESSION['role'] == "Admin") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Profile</title>
-    <script src="https://use.fontawesome.com/0c7a3095b5.js"></script>
-    <link rel="stylesheet" href="mainContainer.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="mainContainer.css?v=2">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
     <!-- fonts:quicksand, league spartan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
+    <link rel="stylesheet" href="css/app.css?v=4">
 </head>
 
 <body style="font-family: 'Quicksand', sans-serif; background:#16252b;">
@@ -103,9 +101,6 @@ if ($_SESSION['role'] == "Admin") {
                     </a>
                     <?php } ?>
 
-                    <a href="<?php echo $transactionsLink; ?>" class="sidebar-tab fw-bold">
-                    <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
                     <a href="<?php echo $salesLink; ?>" class="sidebar-tab fw-bold">
                     <i class="fa fa-shopping-bag me-2"></i>Sales
@@ -121,7 +116,7 @@ if ($_SESSION['role'] == "Admin") {
             <div class="col main">
                 <!-- header -->
                 <div class="row pt-4 pb-1 align-items-center">
-                    <div class="col ps-5 fw-bold text-start" id="title">
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">
                         Edit Profile
                     </div>
 
@@ -234,6 +229,7 @@ if ($_SESSION['role'] == "Admin") {
 
 <!-- profile link -->
 <script src="profileLink.js"></script>
+<script src="mobileNav.js?v=4"></script>
 </body>
 
 <!-- sweetalert -->

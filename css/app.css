@@ -1,0 +1,320 @@
+/* ==========================================================================
+   app.css: shared fixes loaded last on every app page
+   - mobile layout: below 768px the sidebar becomes a slide-out menu
+   - scrollable tables, bigger touch targets
+   - accessibility (contrast) tweaks
+   - New Sale form: total and stock display
+   ========================================================================== */
+
+/* ---------- accessibility: contrast (WCAG AA, 4.5:1) ---------- */
+.form-control::placeholder,
+.searchbar::placeholder {
+    color: #6b6b6b;           /* was too light on white inputs */
+    opacity: 1;
+}
+.sidebar-tab:hover {
+    color: #ffffff !important; /* light grey on the olive gradient was 3.9:1 */
+}
+:focus-visible {
+    outline: 3px solid #b6c58c;
+    outline-offset: 2px;
+}
+
+/* ---------- New Sale form ---------- */
+.sale-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(182, 197, 140, 0.12), rgba(110, 120, 72, 0.12));
+    border-left: 4px solid #b6c58c;
+}
+.sale-total-label {
+    color: #b8d4a8;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+.sale-total-value {
+    font-family: "League Spartan", sans-serif;
+    font-weight: 700;
+    font-size: 2rem;
+    color: #b6c58c;
+    line-height: 1;
+}
+.sale-total-detail {
+    display: block;
+    color: #9fb3b8;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}
+.stock-hint {
+    color: #b8d4a8;
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+    min-height: 1.2em;
+}
+.stock-hint.is-low { color: #ffc107; }
+.stock-hint.is-out { color: #ff6b78; }
+
+/* product cell in the Sales list */
+.sale-product-code {
+    display: block;
+    color: #9fb3b8;
+    font-size: 0.78rem;
+}
+.archived-badge {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    color: #e8e8e8;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* tables scroll sideways instead of breaking the page */
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* the mobile top bar and close button only exist on small screens */
+.mobile-topbar,
+.menu-close,
+.nav-backdrop {
+    display: none;
+}
+
+/* ==========================================================================
+   Phones and small tablets (< 768px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    body { overflow-x: hidden; }
+    body.nav-open { overflow: hidden; }
+
+    #mainContainer {
+        display: block;
+        margin: 0;
+    }
+
+    /* top bar with the menu button */
+    .mobile-topbar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        margin: 0 -0.75rem 0.75rem;
+        padding: 0.6rem 0.9rem;
+        background: #29404b;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-topbar .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-family: "League Spartan", sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
+    .mobile-topbar .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .menu-toggle,
+    .menu-close {
+        width: 44px;
+        height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: transparent;
+        color: #ffffff;
+        font-size: 1.15rem;
+    }
+
+    /* sidebar becomes a slide-out drawer */
+    .sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 280px !important;
+        max-width: 85vw !important;
+        flex: none !important;
+        min-height: 100vh;
+        z-index: 1050;
+        overflow-y: auto;
+        padding: 0.5rem 0.9rem 1.25rem !important;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        visibility: hidden;
+    }
+    body.nav-open .sidebar {
+        transform: none;
+        visibility: visible;
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.55);
+    }
+    .menu-close {
+        display: inline-flex;
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+    }
+    body.nav-open .nav-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, 0.55);
+    }
+    .sidebar .company-logo { width: 46px !important; height: 46px; }
+    .sidebar .company-name { font-size: 1.35rem !important; }
+    .sidebar .company-type { font-size: 0.8rem !important; }
+    .sidebar .sidebar-tab,
+    .sidebar .logout {
+        font-size: 1rem !important;
+        padding: 0.75rem 0.9rem !important;
+        min-height: 44px;
+        display: flex !important;
+        align-items: center;
+        margin-bottom: 0.15rem;
+    }
+    .sidebar .logout { margin-top: 1rem; }
+
+    /* main column takes the full width (some pages also push it right to make room for the sidebar) */
+    .col.main {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 auto !important;
+        margin-left: 0 !important;
+        padding: 0 0.75rem 1.5rem !important;
+    }
+    /* nested Bootstrap rows/columns: no negative margins pushing content off the screen */
+    .col.main .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        --bs-gutter-x: 0;
+    }
+    .col.main .row > [class*="col"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* page header: title + avatar on one line, search underneath */
+    .main > .page-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        row-gap: 0.75rem;
+        margin: 0;
+        padding-top: 0.25rem !important;
+    }
+    .main > .page-header > #title {
+        order: 1;
+        flex: 1 1 auto;
+        width: auto;
+        padding-left: 0 !important;
+        font-size: 1.7rem !important;
+    }
+    .main > .page-header > .col:last-child {
+        order: 2;
+        flex: 0 0 auto;
+        width: auto;
+        padding-right: 0 !important;
+    }
+    .main > .page-header > .col:last-child .flex-column { display: none !important; } /* name + role: shown in the menu instead */
+    .main > .page-header > .col:not(#title):not(:last-child) {
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        padding: 0;
+    }
+    .main > .page-header > .col:not(#title):not(:last-child) { display: flex; }
+    .main > .page-header form,
+    .main > .page-header .input-group { width: 100% !important; margin-bottom: 0 !important; flex-wrap: nowrap; }
+    .main .searchbar {
+        width: auto !important;
+        flex: 1 1 auto !important;
+        min-width: 0;
+        font-size: 1rem !important;
+        min-height: 44px;
+    }
+    .main #hr { margin: 0.75rem 0; }
+
+    /* readable text everywhere (the desktop styles shrink it on narrow screens) */
+    .main,
+    .main .label,
+    .main .form-label,
+    .main .title,
+    .main td,
+    .main th,
+    .main .form-control,
+    .main .form-select,
+    .main input,
+    .main select,
+    .main textarea { font-size: 1rem !important; }
+    .main .title { font-size: 1.15rem !important; }
+    .main .form-control,
+    .main .form-select { min-height: 44px; }
+
+    /* buttons and toolbars: finger-sized */
+    .main .green-btn,
+    .main .btn {
+        min-height: 44px;
+        font-size: 1rem !important;
+        padding: 0.55rem 1rem;
+    }
+    .main .inventory-sales-sort,
+    .main .d-flex.gap-1 { flex-wrap: wrap; gap: 0.5rem !important; }
+    .main .action-icon {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .main .row.text-end .col { display: flex; gap: 0.75rem; justify-content: flex-end; }
+    .main .row.text-end .col > a,
+    .main .row.text-end .col > input { flex: 1 1 0; }
+    .main .row.text-end .col > a > input { width: 100%; margin: 0 !important; }
+
+    /* tables */
+    .main table { min-width: 640px; }
+    .main table td,
+    .main table th { white-space: nowrap; }
+
+    .sale-total-value { font-size: 1.7rem; }
+
+    /* remaining small targets and text */
+    .mobile-topbar .brand { min-height: 44px; }
+    .main #search-icon-container {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
+    }
+    #backToTop {
+        position: fixed !important;
+        left: auto !important;
+        right: 1rem !important;
+        bottom: 1rem !important;
+        width: 48px !important;
+        height: 48px !important;
+        font-size: 1.1rem !important;
+        z-index: 1020;
+    }
+    .main .stat-label { font-size: 0.85rem !important; }
+}

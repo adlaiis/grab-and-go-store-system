@@ -569,6 +569,31 @@ function validate_user_input($full_name_raw, $email_raw, $username_raw, $role_ra
             "username" => $username, "role" => $role];
 }
 
+/* ------------------------------------------------------------------
+ * List pages: sorting keeps the current search, and searching keeps the current sort
+ * ------------------------------------------------------------------ */
+
+function keep_search_fields($field = 'searchinput')
+{
+    $q = trim((string)($_POST[$field] ?? ''));
+    if ($q === '') {
+        return '';
+    }
+    return '<input type="hidden" name="' . htmlspecialchars($field) . '" value="' . htmlspecialchars($q) . '">'
+         . '<input type="hidden" name="btnsearch" value="1">';
+}
+
+// (each page still checks these values against its own list of allowed columns)
+function keep_sort_fields()
+{
+    if (!isset($_POST['apply-sort-btn'])) {
+        return '';
+    }
+    return '<input type="hidden" name="sort_field" value="' . htmlspecialchars((string)($_POST['sort_field'] ?? '')) . '">'
+         . '<input type="hidden" name="sort_order" value="' . htmlspecialchars((string)($_POST['sort_order'] ?? '')) . '">'
+         . '<input type="hidden" name="apply-sort-btn" value="1">';
+}
+
 /**
  * Save an uploaded profile picture safely.
  * Only real images (JPG, PNG, GIF, WEBP) up to 2 MB are accepted, and the file gets

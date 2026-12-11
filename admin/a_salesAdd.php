@@ -1,7 +1,13 @@
 <?php
 session_start();
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Admin') {
+// not logged in -> login page; logged in with another role -> that role's own dashboard
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
+    exit;
+}
+if (($_SESSION['role'] ?? '') !== 'Admin') {
+    $home = ['Admin' => 'admin/a_dashboard.php', 'Employee' => 'employee/e_dashboard.php', 'Cashier' => 'cashier/c_dashboard.php'];
+    header("Location: ../" . ($home[$_SESSION['role'] ?? ''] ?? 'logout.php'));
     exit;
 }
 require_once "../databaseConnection.php";
@@ -37,15 +43,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
 
     <!-- font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
 
-    <link rel="stylesheet" href="../css/mainContainer.css">
-    <link rel="stylesheet" href="../css/inventory.css?v=1">
+    <link rel="stylesheet" href="../css/mainContainer.css?v=2">
+    <link rel="stylesheet" href="../css/inventory.css?v=2">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/app.css?v=4">
 </head>
 
 <body style="font-family: 'Quicksand', sans-serif; background:#16252b;">
@@ -80,9 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                         <i class="fa fa-database me-2"></i>Inventory
                     </a>
 
-                    <a href="a_transactions.php" class="sidebar-tab fw-bold">
-                        <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
                     <a href="a_sales.php" class="sidebar-tab fw-bold"
                         style="background: linear-gradient(180deg, #2a4a3d, #6e7848) !important; border-radius: 6px; color: #fff;">
@@ -98,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
             <!-- content-right -->
             <div class="col main">
                 <div class="row pt-4 pb-1 align-items-center">
-                    <div class="col ps-5 fw-bold text-start" id="title">Sales</div>
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">Sales</div>
 
                     <div class="col d-flex justify-content-end pe-4">
                         <div class="d-flex align-items-center gap-3">
@@ -110,7 +115,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                                 </div>
                             </div>
 
-                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? 'default-photo.png'); ?>" alt="" class="user-picture">
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? 'default-photo.png'); ?>" alt="Edit your profile" class="user-picture">
                         </div>
                     </div>
                 </div>
@@ -122,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                         <form action="" method="post">
                             <?php echo form_token_field(); ?>
                             <div class="d-flex align-items-center pt-2">
-                                <div class="me-2 title inventory-add-heading">Add Sale</div>
+                                <div class="me-2 title inventory-add-heading">New Sale</div>
                                 <hr class="flex-grow-1">
                             </div>
 
@@ -136,16 +141,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                                             <option value="<?php echo htmlspecialchars($product['product_name']." (".$product['product_code'].")"); ?>">
                                         <?php } ?>
                                     </datalist>
+                                    <div class="stock-hint" data-product-stock aria-live="polite"></div>
                                 </div>
                             </div>
 
                             <!-- transaction fields -->
-                            <div class="row mt-4">
-                                <div class="col ps-5">
-                                    <label class="form-label label">Product ID</label>
-                                    <input type="number" name="product_id" class="form-control input" data-product-id placeholder="Product ID" readonly required>
-                                </div>
-                            </div>
+                            <!-- product id is filled in by the product search (hidden) -->
+                            <input type="hidden" name="product_id" data-product-id>
 
                             <div class="row mt-4">
                                 <div class="col ps-5">
@@ -157,10 +159,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                             <!-- sales fields -->
                             <input type="hidden" name="price" data-product-price>
 
+                            <input type="hidden" name="total_amount" data-product-total>
                             <div class="row mt-4">
                                 <div class="col ps-5">
-                                    <label class="form-label label">Total Amount</label>
-                                    <input type="number" name="total_amount" class="form-control input" data-product-total step="0.01" placeholder="Total amount" min="0" readonly required>
+                                    <div class="sale-total" aria-live="polite">
+                                        <span class="sale-total-label">Total</span>
+                                        <span class="text-end">
+                                            <span class="sale-total-value" data-product-total-display>₱0.00</span>
+                                            <span class="sale-total-detail" data-product-total-detail></span>
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -168,8 +176,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                                 <div class="col ps-5">
                                     <label class="form-label label">Payment Method</label>
                                     <select name="payment_method" class="form-control input" required>
-                                        <option value="" selected disabled>Select payment method</option>
-                                        <option value="Cash">Cash</option>
+                                        <option value="Cash" selected>Cash</option>
                                         <option value="GCash">GCash</option>
                                         <option value="Card">Card</option>
                                     </select>
@@ -186,7 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
                             <div class="row mt-5 text-end">
                                 <div class="col">
                                     <a href="a_sales.php"><input type="button" value="Cancel" class="green-btn me-3"></a>
-                                    <input type="submit" value="Save" class="green-btn" name="saveSale">
+                                    <input type="submit" value="Save Sale" class="green-btn" name="saveSale">
                                 </div>
                             </div>
                         </form>
@@ -207,10 +214,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['saveSale'])) {
 <script>
     window.inventoryProducts = <?php echo json_encode($inventoryProducts); ?>;
 </script>
-<script src="../productPicker.js"></script>
+<script src="../productPicker.js?v=2"></script>
 <!-- saved/deleted messages, and double-click protection -->
 <?php flash_render(); ?>
-<script src="../formGuard.js"></script>
+<script src="../formGuard.js?v=2"></script>
+<script src="../mobileNav.js?v=4"></script>
 </body>
 
 </html>

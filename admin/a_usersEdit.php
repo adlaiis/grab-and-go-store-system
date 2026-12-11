@@ -2,8 +2,14 @@
 session_start();
 
 //role protection for every page - ADMIN
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'Admin') {
+// not logged in -> login page; logged in with another role -> that role's own dashboard
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
+    exit;
+}
+if (($_SESSION['role'] ?? '') !== 'Admin') {
+    $home = ['Admin' => 'admin/a_dashboard.php', 'Employee' => 'employee/e_dashboard.php', 'Cashier' => 'cashier/c_dashboard.php'];
+    header("Location: ../" . ($home[$_SESSION['role'] ?? ''] ?? 'logout.php'));
     exit;
 }
 
@@ -90,14 +96,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Users</title>
-    <script src="https://use.fontawesome.com/0c7a3095b5.js"></script>
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=2">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     
     <!-- fonts:quicksand, league spartan -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
+    <link rel="stylesheet" href="../css/app.css?v=4">
 </head>
 
 <body style="font-family: 'Quicksand', sans-serif; background:#16252b;">    <div class="container-fluid">
@@ -144,9 +152,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
                     <i class="fa fa-database me-2"></i>Inventory
                     </a>
 
-                    <a href="a_transactions.php" class="sidebar-tab fw-bold">
-                    <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
                     <a href="a_sales.php" class="sidebar-tab fw-bold">
                     <i class="fa fa-shopping-bag me-2"></i>Sales
@@ -165,7 +170,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
                 <div class="row pt-4 pb-1 align-items-center">
     
                     <!-- Title -->
-                    <div class="col ps-5 fw-bold text-start" id="title">
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">
                         Users
                     </div>
 
@@ -199,19 +204,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
                             <div class="d-flex flex-column align-items-end">
 
                                 <div class="username fw-bold text-end pb-1">
-                                    <?php echo $_SESSION['full_name']?>
+                                    <?php echo htmlspecialchars($_SESSION['full_name'] ?? ''); ?>
                                 </div>
 
                                 <div class="username-bg d-inline-flex align-items-center px-3">
                                     <span class="user-position d-flex align-items-center">
                                         <i class="fa fa-user text-white me-2"></i>
-                                        <?php echo $_SESSION['role']?>
+                                        <?php echo htmlspecialchars($_SESSION['role'] ?? ''); ?>
                                     </span>
                                 </div>
 
                             </div>
 
-                            <img src="../<?php echo $_SESSION['img_path']?>"
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? ''); ?>"
                                 alt=""
                                 class="rounded-circle me-3"
                                 width="40"
@@ -347,13 +352,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
         }
     });
 
-    //button scroll top
-    document.getElementById("backToTop").addEventListener("click", function () {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    });
 </script>
 <!-- image function -->
 <script>
@@ -397,7 +395,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save1'])) {
 <script src="../profileLink.js"></script>
 <!-- saved/deleted messages, and double-click protection -->
 <?php flash_render(); ?>
-<script src="../formGuard.js"></script>
+<script src="../formGuard.js?v=2"></script>
+<script src="../mobileNav.js?v=4"></script>
 </body>
 
 </html>

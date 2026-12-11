@@ -2,13 +2,20 @@
 session_start();
 
 //role protection
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Cashier') {
+// not logged in -> login page; logged in with another role -> that role's own dashboard
+if (!isset($_SESSION['user_id'])) {
     header("Location: ../login.php");
+    exit;
+}
+if (($_SESSION['role'] ?? '') !== 'Cashier') {
+    $home = ['Admin' => 'admin/a_dashboard.php', 'Employee' => 'employee/e_dashboard.php', 'Cashier' => 'cashier/c_dashboard.php'];
+    header("Location: ../" . ($home[$_SESSION['role'] ?? ''] ?? 'logout.php'));
     exit;
 }
 
 require_once "../databaseConnection.php";
 require_once "../helpers.php";
+require_once "../salesTable.php";
 require_once "../refresh.php";
 
 $searchinput = $_POST['searchinput'] ?? '';
@@ -26,15 +33,17 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
 
     <!-- font awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/v4-shims.min.css">  <!-- older icon names (fa-sign-out etc.) -->
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="../mainContainer.css?v=<?php echo time(); ?>">
-    <link rel="stylesheet" href="../css/sales.css?v=<?php echo time(); ?>">
+    <link rel="stylesheet" href="../mainContainer.css?v=2">
+    <link rel="stylesheet" href="../css/sales.css?v=2">
 
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=League+Spartan:wght@100..900&family=Lobster&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/app.css?v=4">
 </head>
 <body style="font-family: 'Quicksand', sans-serif; background:#16252b;">
 
@@ -61,9 +70,6 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
                         <i class="fa fa-cubes me-2"></i>Dashboard
                     </a>
 
-                    <a href="c_transactions.php" class="sidebar-tab fw-bold">
-                        <i class="fa fa-area-chart me-2"></i>Transactions
-                    </a>
 
                     <a href="c_sales.php" class="sidebar-tab fw-bold"
                         style="background: linear-gradient(180deg, #2a4a3d, #6e7848) !important; border-radius: 6px; color: #fff;">
@@ -83,13 +89,14 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
                 <div class="row header pt-4 pb-1 align-items-center">
 
                     <!-- Title -->
-                    <div class="col ps-5 fw-bold text-start" id="title">
+                    <div class="col ps-5 fw-bold text-start" id="title" role="heading" aria-level="1">
                         Sales
                     </div>
 
                     <!-- Search -->
                     <div class="col d-flex justify-content-center align-items-center">
                         <form action="c_sales.php" method="post">
+                            <?php echo keep_sort_fields(); ?>
                             <div class="input-group mb-4">
                                 <input
                                     type="search"
@@ -112,18 +119,18 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
 
                             <div class="d-flex flex-column align-items-end">
                                 <div class="username fw-bold text-end pb-1">
-                                    <?php echo $_SESSION['full_name'] ?? ''; ?>
+                                    <?php echo htmlspecialchars($_SESSION['full_name'] ?? ''); ?>
                                 </div>
 
                                 <div class="username-bg d-inline-flex align-items-center px-3">
                                     <span class="user-position d-flex align-items-center">
                                         <i class="fa fa-user text-white me-2"></i>
-                                        <?php echo $_SESSION['role'] ?? ''; ?>
+                                        <?php echo htmlspecialchars($_SESSION['role'] ?? ''); ?>
                                     </span>
                                 </div>
                             </div>
 
-                            <img src="../<?php echo $_SESSION['img_path'] ?? ''; ?>" alt="" class="user-picture">
+                            <img src="../<?php echo htmlspecialchars($_SESSION['img_path'] ?? ''); ?>" alt="Edit your profile" class="user-picture">
                         </div>
                     </div>
                 </div>
@@ -157,40 +164,10 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
 
                                 <div class="dropdown-menu sort-container " >
                                     <form action="c_sales.php" method="post">
+                                        <?php echo keep_search_fields('searchinput'); ?>
                                         <span class="fw-bold sort-title">Sort By</span>
 
-                                        <div class="field">
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="sales_id" class="form-check-input sort-option" required
-                                                <?php if($sort_field == 'sales_id') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Sales ID</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="transaction_id" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'transaction_id') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Transaction ID</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="total_amount" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'total_amount') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Total Amount</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="payment_method" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'payment_method') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Payment Method</label>
-                                            </div>
-
-                                            <div class="form-check">
-                                                <input type="radio" name="sort_field" value="sales_date" class="form-check-input sort-option"
-                                                <?php if($sort_field == 'sales_date') echo 'checked'; ?>>
-                                                <label class="form-check-label sort-option">Sale Date</label>
-                                            </div>
-                                        </div>
-
+                                        <?php echo sales_sort_options_html(); ?>
                                         <hr>
 
                                         <span class="fw-bold sort-title">Order</span>
@@ -198,13 +175,13 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
                                         <div class="order">
                                             <div class="form-check">
                                                 <input type="radio" name="sort_order" value="ASC" class="form-check-input sort-option" required
-                                                <?php if($sort_order == 'ASC') echo 'checked'; ?>>
+                                                <?php if(sales_list_sort()[1] == 'ASC') echo 'checked'; ?>>
                                                 <label class="form-check-label sort-option">Ascending</label>
                                             </div>
 
                                             <div class="form-check">
                                                 <input type="radio" name="sort_order" value="DESC" class="form-check-input sort-option"
-                                                <?php if($sort_order == 'DESC') echo 'checked'; ?>>
+                                                <?php if(sales_list_sort()[1] == 'DESC') echo 'checked'; ?>>
                                                 <label class="form-check-label sort-option">Descending</label>
                                             </div>
                                         </div>
@@ -217,85 +194,16 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
                                     </form>
                                 </div>
                             </div>
+                            <a href="c_salesAdd.php">
+                                <button type="button" class="green-btn">
+                                    <i class="fa fa-plus me-2"></i>New Sale
+                                </button>
+                            </a>
                         </div>
 
+                        <!-- table display: one row per sale (product, quantity, total, payment, date) -->
                         <div class="mt-4">
-                            <?php
-                                $sort_field = "sales_date"; // default
-                                $sort_order = "DESC";    // default
-
-                                if (isset($_POST['apply-sort-btn'])) {
-                                    $allowed_fields = ['sales_id', 'transaction_id', 'total_amount', 'payment_method', 'sales_date'];
-                                    $allowed_order = ['ASC', 'DESC'];
-
-                                    if (in_array($_POST['sort_field'], $allowed_fields)) {
-                                        $sort_field = $_POST['sort_field'];
-                                    }
-
-                                    if (in_array($_POST['sort_order'], $allowed_order)) {
-                                        $sort_order = $_POST['sort_order'];
-                                    }
-                                }
-
-                                if (isset($_POST['btnsearch'])) {
-                                    $searchinput = trim($_POST['searchinput'] ?? '');
-
-                                    if ($searchinput !== '') {
-                                        $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                                FROM sales
-                                                WHERE
-                                                    sales_id LIKE ? OR
-                                                    transaction_id LIKE ? OR
-                                                    total_amount LIKE ? OR
-                                                    payment_method LIKE ? OR
-                                                    sales_date LIKE ?
-                                                ORDER BY $sort_field $sort_order";
-                                        // search text is bound as a parameter (prepared statement), never pasted into the SQL
-                                        $searchParams = ["%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%", "%" . $searchinput . "%"];
-                                    } else {
-                                        $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                                FROM sales
-                                                ORDER BY $sort_field $sort_order";
-                                    }
-                                } else {
-                                    $sql = "SELECT sales_id, transaction_id, total_amount, payment_method, sales_date
-                                            FROM sales
-                                            ORDER BY $sort_field $sort_order";
-                                }
-
-                                $result = !empty($searchParams ?? []) ? db_query($conn, $sql, str_repeat("s", count($searchParams)), ...$searchParams) : $conn->query($sql);
-
-                                if ($result && $result->num_rows > 0) {
-                            ?>
-                            <table class="table text-center custom-table" id="salesTable">
-                                <tr>
-                                    <th>SALES ID</th>
-                                    <th>TRANSACTION ID</th>
-                                    <th>TOTAL AMOUNT</th>
-                                    <th>PAYMENT METHOD</th>
-                                    <th>SALE DATE</th>
-                                </tr>
-
-                                <?php
-                                    foreach ($result as $row) {
-                                        $amount = (float)($row['total_amount'] ?? 0);
-
-                                        echo "<tr>";
-                                        echo "<td>" . htmlspecialchars($row['sales_id']) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['transaction_id']) . "</td>";
-                                        echo "<td>₱" . htmlspecialchars(number_format($amount, 2)) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['payment_method']) . "</td>";
-                                        echo "<td>" . htmlspecialchars($row['sales_date']) . "</td>";
-                                        echo "</tr>";
-                                    }
-                                ?>
-                            </table>
-
-                            <?php
-                                } else {
-                                    echo '<div class="text-center fw-bold mt-3 text-white">No record found.</div>';
-                                }
-                            ?>
+                            <?php sales_list_render($conn, ["page" => "c_sales.php", "edit" => null, "delete" => false]); ?>
                         </div>
 
                     </div>
@@ -342,5 +250,6 @@ $sort_order = $_POST['sort_order'] ?? 'DESC';
 <script src="../profileLink.js"></script>
 <!-- saved/deleted messages -->
 <?php flash_render(); ?>
+<script src="../mobileNav.js?v=4"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-@media (min-width: 500px) {
+@media (min-width: 0px) /* base styles: apply at every width (were missing below 500px) */ {
   .sidebar {
     height: 100vh !important;
     position: fixed !important;
@@ -1577,7 +1577,7 @@
 
 }
 
-@media (min-width: 500px) {
+@media (min-width: 0px) /* base styles: apply at every width (were missing below 500px) */ {
   #search-icon-container {
     width: 5vw !important;
     height: 1rem !important;
@@ -1628,7 +1628,7 @@
   }
 }
 
-@media (min-width: 500px) {
+@media (min-width: 0px) /* base styles: apply at every width (were missing below 500px) */ {
   form:has(.searchbar) {
     width: 8rem !important;
   }
