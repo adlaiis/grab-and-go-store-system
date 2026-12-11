@@ -109,5 +109,5 @@ mobileNav.js             slide-out menu and scrollable tables on phones
 
 ## Team
 
-- Your Name – [GitHub](https://github.com/yourusername) · [LinkedIn](https://linkedin.com/in/yourprofile)
-- Teammate names
+- Jericho Carl Tabunda – [GitHub](https://github.com/adlaiis) · [LinkedIn](https://www.linkedin.com/in/jericho-carl-tabunda-469512240/)
+- Alexandra Rain Paclarin
